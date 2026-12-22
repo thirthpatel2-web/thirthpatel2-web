@@ -44,4 +44,4 @@ I'm open to software, AI and backend internships. Each line links to code you ca
 
 **Mostly used:** Python, FastAPI, Flask, JavaScript, Node.js, React, PostgreSQL, Redis, Docker, GitHub Actions, OpenCV, scikit-learn, language models and MCP.
 
-<img src="./assets/stats.svg" width="100%" alt="Live numbers from my public projects: how many, commits, and languages used"/>
+<img src="https://raw.githubusercontent.com/thirthpatel2-web/thirthpatel2-web/output/stats.svg" width="100%" alt="Live numbers from my public projects: how many, commits, and languages used"/>
