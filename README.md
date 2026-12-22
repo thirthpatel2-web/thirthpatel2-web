@@ -1,8 +1,8 @@
-<!-- The pictures are drawn by .github/scripts/artwork.py -->
+<!-- Filmed from the live 3D scene on my site. Source: https://github.com/thirthpatel2-web/thirthpatel2-web.github.io/tree/main/src -->
 
-<a href="https://thirthpatel2-web.github.io"><img src="./assets/hero.svg" width="100%" alt="Thirth Patel, AI and full-stack developer in Bengaluru. An animated control panel of 12 connected services: the gateway goes off, 9 others fail or slow down, then all of them are repaired."/></a>
+<a href="https://thirthpatel2-web.github.io"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/hero-still.webp"><img src="./assets/hero.webp" width="100%" alt="THIRTH PATEL in liquid chrome. The letters melt into 12 connected services. The gateway goes off, 9 others heat up as they fail or slow down, then everything cools and turns back into the name."></picture></a>
 
-**This panel works.** [Open my site](https://thirthpatel2-web.github.io), switch a service off and see what fails. It follows the real rules of [Cascade Failure Env](https://github.com/thirthpatel2-web/cascade-failure-env), my benchmark for AI agents.
+**It's live 3D on [my site](https://thirthpatel2-web.github.io).** Melt my name, hit a service and watch the failure spread. It follows the real rules of [Cascade Failure Env](https://github.com/thirthpatel2-web/cascade-failure-env), my benchmark for AI agents.
 
 I'm a third-year engineering student (AI and Robotics) at Presidency University, Bengaluru. I build AI systems and web apps, then try to break them before anyone else does.
 
@@ -11,12 +11,12 @@ I'm a third-year engineering student (AI and Robotics) at Presidency University,
 ## Start here
 
 <p align="center">
-  <a href="https://github.com/thirthpatel2-web/agent-launch-check"><img src="./assets/cards/agent-launch-check.svg" width="410" alt="agent-launch-check: chats with a bot like a customer, then checks what it really saved"/></a>
-  <a href="https://github.com/thirthpatel2-web/Civiclens"><img src="./assets/cards/civiclens.svg" width="410" alt="CivicLens: departments share verified records after the citizen agrees once"/></a>
-  <a href="https://github.com/thirthpatel2-web/cascade-failure-env"><img src="./assets/cards/cascade-failure-env.svg" width="410" alt="Cascade Failure Env: one of 12 services goes down and others follow. Can an AI fix it?"/></a>
-  <a href="https://github.com/thirthpatel2-web/niyantra"><img src="./assets/cards/niyantra.svg" width="410" alt="niyantra: limits, approvals and a stop button between an AI agent and its tools"/></a>
-  <a href="https://github.com/thirthpatel2-web/booking-demo"><img src="./assets/cards/booking-demo.svg" width="410" alt="Booking demo: two people want one slot. One gets it, the other gets new times"/></a>
-  <a href="https://github.com/thirthpatel2-web/lineage"><img src="./assets/cards/lineage.svg" width="410" alt="Lineage: finds who designed a handmade item and pays them a share"/></a>
+  <a href="https://github.com/thirthpatel2-web/agent-launch-check"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/cards/agent-launch-check-still.webp"><img src="./assets/cards/agent-launch-check.webp" width="410" alt="agent-launch-check: chats with a bot like a customer, then checks what it really saved"></picture></a>
+  <a href="https://github.com/thirthpatel2-web/Civiclens"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/cards/civiclens-still.webp"><img src="./assets/cards/civiclens.webp" width="410" alt="CivicLens: departments share verified records after the citizen agrees once"></picture></a>
+  <a href="https://github.com/thirthpatel2-web/cascade-failure-env"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/cards/cascade-failure-env-still.webp"><img src="./assets/cards/cascade-failure-env.webp" width="410" alt="Cascade Failure Env: one of 12 services goes down and others follow. Can an AI fix it?"></picture></a>
+  <a href="https://github.com/thirthpatel2-web/niyantra"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/cards/niyantra-still.webp"><img src="./assets/cards/niyantra.webp" width="410" alt="niyantra: limits, approvals and a stop button between an AI agent and its tools"></picture></a>
+  <a href="https://github.com/thirthpatel2-web/booking-demo"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/cards/booking-demo-still.webp"><img src="./assets/cards/booking-demo.webp" width="410" alt="Booking demo: two people want one slot. One gets it, the other gets new times"></picture></a>
+  <a href="https://github.com/thirthpatel2-web/lineage"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/cards/lineage-still.webp"><img src="./assets/cards/lineage.webp" width="410" alt="Lineage: finds who designed a handmade item and pays them a share"></picture></a>
 </p>
 
 ## If you run a business

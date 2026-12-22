@@ -1,16 +1,22 @@
 """Builds assets/stats.svg from live GitHub data (runs daily in Actions; standard library only).
 
 Counts only public, non-fork repositories owned by the user, excluding this profile repo."""
+import base64
 import json
 import os
 import urllib.request
 from html import escape
+from pathlib import Path
 
-from artwork import BOARD, SEAM, fonts, screw, write
-from wiring import BLUE, GREEN, INK, PLATE, RED, WHITE, YELLOW
+ROOT = Path(__file__).resolve().parents[2]
 
 USER = os.environ.get("GH_USER", "thirthpatel2-web")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
+
+
+def font(name, file):
+    data = base64.b64encode((ROOT / ".github/fonts" / file).read_bytes()).decode()
+    return f"@font-face{{font-family:{name};src:url(data:font/woff;base64,{data})}}"
 
 
 def get(url):
@@ -43,28 +49,30 @@ def main():
     user = get(f"https://api.github.com/users/{USER}")
     since = user["created_at"][:4]
 
-    W, H = 1000, 300
+    W, H = 1000, 330
     tiles = [(str(len(repos)), "public projects"), (str(commits), "commits in them"), (str(len(langs)), "languages"), (since, "joined GitHub")]
     parts = []
     for i, (big, small) in enumerate(tiles):
-        x, y = 34 + (i % 2) * 212, 34 + (i // 2) * 92
-        parts.append(f'<rect x="{x}" y="{y}" width="198" height="78" rx="5" fill="{PLATE}" stroke="{INK}" stroke-width="2.5"/>'
-                     f'<text class="d" x="{x + 16}" y="{y + 40}" font-size="31">{big}</text><text x="{x + 16}" y="{y + 63}" font-size="17">{escape(small)}</text>')
-    y = 40
-    colours = [BLUE, YELLOW, RED, GREEN, WHITE, INK]
+        x, y = 44 + (i % 2) * 220, 92 + (i // 2) * 106
+        parts.append(f'<text class="big" x="{x}" y="{y}" fill="url(#chrome)">{big}</text><text class="dim" x="{x}" y="{y + 30}">{escape(small)}</text>')
     for i, (lang, n) in enumerate(top):
-        w = max(6, 270 * n / top[0][1])
-        parts.append(f'<text x="490" y="{y + 16}" font-size="18">{escape(lang)}</text>'
-                     f'<rect x="630" y="{y}" width="{w:.0f}" height="19" fill="{colours[i]}" stroke="{INK}" stroke-width="2"/>'
-                     f'<text x="{642 + w:.0f}" y="{y + 16}" font-size="17">{100 * n / total:.1f}%</text>')
-        y += 30
+        y, w = 50 + i * 33, max(8, 250 * n / top[0][1])
+        parts.append(f'<text x="520" y="{y + 14}">{escape(lang)}</text><rect x="660" y="{y}" width="{w:.0f}" height="16" rx="8" fill="url(#hot)"/>'
+                     f'<text class="dim" x="{672 + w:.0f}" y="{y + 14}">{100 * n / total:.1f}%</text>')
     latest_txt = f'Latest push: {latest["name"]}, {latest["pushed_at"][:10]}. Updated daily from GitHub.' if latest else ""
-    body = (f'<rect x="1.5" y="1.5" width="{W - 3}" height="{H - 3}" rx="9" fill="{BOARD}" stroke="{SEAM}" stroke-width="3"/>'
-            + screw(16, 16, 40) + screw(W - 16, 16, 10) + screw(16, H - 16, -20) + screw(W - 16, H - 16, 80)
-            + f'<g fill="{INK}">{"".join(parts)}</g><rect x="34" y="226" width="932" height="46" rx="5" fill="#10201a"/>'
-            f'<text x="54" y="256" font-size="18" fill="#d9f2e2">{escape(latest_txt)}</text>')
-    css = fonts("Archivo", "B612") + "text{font-family:B612,'Segoe UI',sans-serif}.d{font-family:Archivo,'Arial Black',sans-serif}"
-    write("stats", W, H, f"{len(repos)} public projects, {commits} commits, {len(langs)} languages. Most used: {top[0][0] if top else 'none'}.", css, body)
+    label = f"{len(repos)} public projects, {commits} commits, {len(langs)} languages. Most used: {top[0][0] if top else 'none'}."
+    css = (font("Unbounded", "unbounded.woff") + font("Golos", "golos.woff")
+           + "text{font:18px Golos,'Segoe UI',sans-serif;fill:#f1f3f5}.dim{fill:#a3a9b1}.big{font:46px Unbounded,'Arial Black',sans-serif;letter-spacing:-2.5px;fill:url(#chrome)}")
+    # Heat moves through the bars, and holds still for people who prefer less motion.
+    css += ("@media (prefers-reduced-motion:no-preference){#flow{animation:f 5s linear infinite}}"
+            "@keyframes f{from{transform:translateX(0)}to{transform:translateX(400px)}}")
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(label)}"><style>{css}</style><defs>'
+           '<linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".48" stop-color="#d5dae0"/><stop offset=".56" stop-color="#70777f"/><stop offset="1" stop-color="#eef0f3"/></linearGradient>'
+           '<pattern id="hot" width="400" height="330" patternUnits="userSpaceOnUse"><g id="flow">'
+           + "".join(f'<rect x="{x}" width="401" height="330" fill="url(#heat)"/>' for x in (-400, 0)) +
+           '</g></pattern><linearGradient id="heat"><stop offset="0" stop-color="#8f1d04"/><stop offset=".35" stop-color="#ff5a16"/><stop offset=".5" stop-color="#ffc45c"/><stop offset=".65" stop-color="#ff5a16"/><stop offset="1" stop-color="#8f1d04"/></linearGradient></defs>'
+           f'<rect width="{W}" height="{H}" rx="26"/>{"".join(parts)}<text class="dim" x="44" y="296">{escape(latest_txt)}</text></svg>\n')
+    (ROOT / "assets/stats.svg").write_text(svg, "utf-8", newline="\n")
     print(f"stats.svg: {len(repos)} repos, {commits} commits, {stars} stars, langs={[k for k, _ in top]}")
 
 
