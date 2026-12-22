@@ -1,1 +1,1 @@
-Small subsets of [Archivo](https://github.com/Omnibus-Type/Archivo) and [B612](https://github.com/polarsys/b612), both under the [SIL Open Font License 1.1](https://openfontlicense.org). They are embedded in the pictures on this profile, because GitHub doesn't load web fonts.
+Small subsets of [Unbounded](https://github.com/google/fonts/tree/main/ofl/unbounded) and [Golos Text](https://github.com/google/fonts/tree/main/ofl/golostext), both under the SIL Open Font License 1.1. They are embedded in the stats card because GitHub does not load web fonts in pictures.
