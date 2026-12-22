@@ -1,18 +1,16 @@
-"""Builds assets/stats.svg from live GitHub data (runs daily in Actions; stdlib only).
+"""Builds assets/stats.svg from live GitHub data (runs daily in Actions; standard library only).
 
 Counts only public, non-fork repositories owned by the user, excluding this profile repo."""
 import json
 import os
 import urllib.request
-from xml.sax.saxutils import escape
+from html import escape
+
+from artwork import BOARD, SEAM, fonts, screw, write
+from wiring import BLUE, GREEN, INK, PLATE, RED, WHITE, YELLOW
 
 USER = os.environ.get("GH_USER", "thirthpatel2-web")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
-OUT = os.path.join(os.path.dirname(__file__), "..", "..", "assets", "stats.svg")
-
-COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "HTML": "#e34c26",
-          "CSS": "#663399", "Jupyter Notebook": "#DA5B0B", "Shell": "#89e051", "Dockerfile": "#384d54",
-          "Mako": "#7e858d", "Java": "#b07219", "C++": "#f34b7d", "C": "#555555"}
 
 
 def get(url):
@@ -45,40 +43,28 @@ def main():
     user = get(f"https://api.github.com/users/{USER}")
     since = user["created_at"][:4]
 
-    W, H = 1000, 250
-    tiles = [(str(len(repos)), "public projects"), (str(commits), "commits shipped"), (str(len(langs)), "languages used"), (since, "on GitHub since")]
-    tile_svg = []
+    W, H = 1000, 300
+    tiles = [(str(len(repos)), "public projects"), (str(commits), "commits in them"), (str(len(langs)), "languages"), (since, "joined GitHub")]
+    parts = []
     for i, (big, small) in enumerate(tiles):
-        x = 30 + i * 118
-        tile_svg.append(f'<g class="pop" style="animation-delay:{0.1 + i * 0.12:.2f}s"><rect x="{x}" y="62" width="106" height="84" rx="14" fill="#161b22" stroke="#30363d"/>'
-                        f'<text x="{x + 53}" y="104" text-anchor="middle" font-size="28" font-weight="800" fill="#f0f6fc">{big}</text>'
-                        f'<text x="{x + 53}" y="128" text-anchor="middle" font-size="10.5" fill="#8b949e">{escape(small)}</text></g>')
-    bars = []
-    y = 58
+        x, y = 34 + (i % 2) * 212, 34 + (i // 2) * 92
+        parts.append(f'<rect x="{x}" y="{y}" width="198" height="78" rx="5" fill="{PLATE}" stroke="{INK}" stroke-width="2.5"/>'
+                     f'<text class="d" x="{x + 16}" y="{y + 40}" font-size="31">{big}</text><text x="{x + 16}" y="{y + 63}" font-size="17">{escape(small)}</text>')
+    y = 40
+    colours = [BLUE, YELLOW, RED, GREEN, WHITE, INK]
     for i, (lang, n) in enumerate(top):
-        pct = 100 * n / total
-        w = max(4, 270 * n / top[0][1])
-        col = COLORS.get(lang, "#8b949e")
-        bars.append(f'<text x="530" y="{y + 13}" font-size="12.5" fill="#c9d1d9">{escape(lang)}</text>'
-                    f'<rect x="650" y="{y}" width="270" height="16" rx="8" fill="#21262d"/>'
-                    f'<rect x="650" y="{y}" width="0" height="16" rx="8" fill="{col}"><animate attributeName="width" from="0" to="{w:.1f}" dur="1.2s" begin="{0.2 + i * 0.12:.2f}s" fill="freeze" calcMode="spline" keySplines="0.2 0.8 0.2 1" keyTimes="0;1"/></rect>'
-                    f'<text x="932" y="{y + 12.5}" font-size="11.5" fill="#8b949e" opacity="0"><animate attributeName="opacity" from="0" to="1" dur=".4s" begin="{1.2 + i * 0.12:.2f}s" fill="freeze"/>{pct:.1f}%</text>')
-        y += 27
-    latest_txt = f'latest push → {escape(latest["name"])} · {latest["pushed_at"][:10]}' if latest else ""
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="'Segoe UI',Inter,Helvetica,Arial,sans-serif" role="img" aria-label="GitHub stats for {USER}: {len(repos)} public projects, {stars} stars, top language {top[0][0] if top else 'n/a'}">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#161b2e"/></linearGradient>
-<linearGradient id="bd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#58a6ff"/><stop offset=".5" stop-color="#bc8cff"/><stop offset="1" stop-color="#ff7eb6"/></linearGradient></defs>
-<style>@keyframes pop {{ from {{ opacity:0; transform: translateY(8px) }} to {{ opacity:1; transform:none }} }} .pop {{ opacity:0; animation: pop .7s cubic-bezier(.2,.8,.2,1) forwards }}</style>
-<rect x="1.5" y="1.5" width="{W - 3}" height="{H - 3}" rx="20" fill="url(#bg)" stroke="url(#bd)" stroke-width="2"/>
-<text x="30" y="40" font-size="15" font-weight="700" fill="#f0f6fc">⚡ Live GitHub stats</text>
-<text x="530" y="40" font-size="15" font-weight="700" fill="#f0f6fc">🧬 Languages across my repos</text>
-{"".join(tile_svg)}
-{"".join(bars)}
-<text x="30" y="186" font-family="'JetBrains Mono',Consolas,monospace" font-size="12" fill="#3fb950">{latest_txt}</text>
-<text x="30" y="212" font-family="'JetBrains Mono',Consolas,monospace" font-size="11" fill="#6e7681">auto-generated daily from the GitHub API · no third-party service</text>
-</svg>'''
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    open(OUT, "w", encoding="utf-8").write(svg)
+        w = max(6, 270 * n / top[0][1])
+        parts.append(f'<text x="490" y="{y + 16}" font-size="18">{escape(lang)}</text>'
+                     f'<rect x="630" y="{y}" width="{w:.0f}" height="19" fill="{colours[i]}" stroke="{INK}" stroke-width="2"/>'
+                     f'<text x="{642 + w:.0f}" y="{y + 16}" font-size="17">{100 * n / total:.1f}%</text>')
+        y += 30
+    latest_txt = f'Latest push: {latest["name"]}, {latest["pushed_at"][:10]}. Updated daily from GitHub.' if latest else ""
+    body = (f'<rect x="1.5" y="1.5" width="{W - 3}" height="{H - 3}" rx="9" fill="{BOARD}" stroke="{SEAM}" stroke-width="3"/>'
+            + screw(16, 16, 40) + screw(W - 16, 16, 10) + screw(16, H - 16, -20) + screw(W - 16, H - 16, 80)
+            + f'<g fill="{INK}">{"".join(parts)}</g><rect x="34" y="226" width="932" height="46" rx="5" fill="#10201a"/>'
+            f'<text x="54" y="256" font-size="18" fill="#d9f2e2">{escape(latest_txt)}</text>')
+    css = fonts("Archivo", "B612") + "text{font-family:B612,'Segoe UI',sans-serif}.d{font-family:Archivo,'Arial Black',sans-serif}"
+    write("stats", W, H, f"{len(repos)} public projects, {commits} commits, {len(langs)} languages. Most used: {top[0][0] if top else 'none'}.", css, body)
     print(f"stats.svg: {len(repos)} repos, {commits} commits, {stars} stars, langs={[k for k, _ in top]}")
 
 
