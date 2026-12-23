@@ -23,9 +23,9 @@ jobs:
           GH_USER: ${{ github.repository_owner }}
       - name: Publish it on the output branch, so main keeps only real work
         run: |
-          mkdir out && mv assets/stats.svg out/ && cd out
+          mkdir out && mv assets/*.svg out/ && cd out
           git init -q -b output
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stats.svg && git commit -qm "Refresh stats card"
+          git add ./*.svg && git commit -qm "Refresh live cards"
           git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" output
