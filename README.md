@@ -12,12 +12,12 @@ Third-year AI and Robotics student at Presidency University, Bengaluru. Open to 
 ## Things I’ve built
 
 <p align="center">
-  <a href="https://github.com/thirthpatel2-web/Civiclens"><img src="./assets/profile/civiclens.webp" width="410" alt="CivicLens: government offices share your verified records, only after you agree. 187 API operations, 768 tests. Python, FastAPI, PostgreSQL"></a>
-  <a href="https://github.com/thirthpatel2-web/niyantra"><img src="./assets/profile/niyantra.webp" width="410" alt="niyantra: a stop button between an AI agent and its tools. Limits, approvals, tamper-evident log. Python, MCP"></a>
-  <a href="https://github.com/thirthpatel2-web/agent-launch-check"><img src="./assets/profile/launch.webp" width="410" alt="agent-launch-check: the bot says it booked. Did it really? Compares every claim with saved records. Python"></a>
-  <a href="https://github.com/thirthpatel2-web/cascade-failure-env"><img src="./assets/profile/cascade.webp" width="410" alt="Cascade Failure Env: one service falls and others follow. Can an AI fix it? 12 services, all 298 starts tested. Python, FastAPI, Docker"></a>
-  <a href="https://github.com/thirthpatel2-web/booking-demo"><img src="./assets/profile/booking.webp" width="410" alt="Booking demo: twenty people ask for one slot. One gets it. Tested on a real PostgreSQL database. Node.js"></a>
-  <a href="https://github.com/thirthpatel2-web/lineage"><img src="./assets/profile/lineage.webp" width="410" alt="Lineage: finds who designed a handmade item and pays them a share. Sandbox payments through PayPal. TypeScript, CLIP"></a>
+  <a href="https://github.com/thirthpatel2-web/Civiclens"><img src="./assets/profile/civiclens.webp" width="395" alt="CivicLens: government offices share your verified records, only after you agree. 187 API operations, 768 tests. Python, FastAPI, PostgreSQL"></a>
+  <a href="https://github.com/thirthpatel2-web/niyantra"><img src="./assets/profile/niyantra.webp" width="395" alt="niyantra: a stop button between an AI agent and its tools. Limits, approvals, tamper-evident log. Python, MCP"></a>
+  <a href="https://github.com/thirthpatel2-web/agent-launch-check"><img src="./assets/profile/launch.webp" width="395" alt="agent-launch-check: the bot says it booked. Did it really? Compares every claim with saved records. Python"></a>
+  <a href="https://github.com/thirthpatel2-web/cascade-failure-env"><img src="./assets/profile/cascade.webp" width="395" alt="Cascade Failure Env: one service falls and others follow. Can an AI fix it? 12 services, all 298 starts tested. Python, FastAPI, Docker"></a>
+  <a href="https://github.com/thirthpatel2-web/booking-demo"><img src="./assets/profile/booking.webp" width="395" alt="Booking demo: twenty people ask for one slot. One gets it. Tested on a real PostgreSQL database. Node.js"></a>
+  <a href="https://github.com/thirthpatel2-web/lineage"><img src="./assets/profile/lineage.webp" width="395" alt="Lineage: finds who designed a handmade item and pays them a share. Sandbox payments through PayPal. TypeScript, CLIP"></a>
 </p>
 
 ## Latest commits
@@ -35,8 +35,8 @@ Third-year AI and Robotics student at Presidency University, Bengaluru. Open to 
 ## Where I’ve worked
 
 <p align="center">
-  <a href="https://thirthpatel2-web.github.io/#journey"><img src="./assets/profile/sattix.webp" width="410" alt="Technofenatics (Sattix), July to September 2026. Built features on a live PHP and SQLite product and fixed pages that kept showing old content."></a>
-  <a href="https://github.com/thirthpatel2-web/job-listing-portal"><img src="./assets/profile/amdox.webp" width="410" alt="Amdox Technologies, January to February 2026. Built the JobConnect portal, with logins, separate roles and a five-stage hiring process."></a>
+  <a href="https://thirthpatel2-web.github.io/#journey"><img src="./assets/profile/sattix.webp" width="395" alt="Technofenatics (Sattix), July to September 2026. Built features on a live PHP and SQLite product and fixed pages that kept showing old content."></a>
+  <a href="https://github.com/thirthpatel2-web/job-listing-portal"><img src="./assets/profile/amdox.webp" width="395" alt="Amdox Technologies, January to February 2026. Built the JobConnect portal, with logins, separate roles and a five-stage hiring process."></a>
 </p>
 
 <details>
