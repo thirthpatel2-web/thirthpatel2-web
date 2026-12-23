@@ -1,12 +1,10 @@
-<!-- Filmed from the live 3D scene on my site. Source: https://github.com/thirthpatel2-web/thirthpatel2-web.github.io/tree/main/src -->
-
-<a href="https://thirthpatel2-web.github.io"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/hero-still.webp"><img src="./assets/hero.webp" width="100%" alt="THIRTH PATEL in liquid chrome. The letters melt into 12 connected services. The gateway goes off, 9 others heat up as they fail or slow down, then everything cools and turns back into the name."></picture></a>
-
-**It's live 3D on [my site](https://thirthpatel2-web.github.io).** Melt my name, hit a service and watch the failure spread. It follows the real rules of [Cascade Failure Env](https://github.com/thirthpatel2-web/cascade-failure-env), my benchmark for AI agents.
+<a href="https://thirthpatel2-web.github.io"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/blocks-still.webp"><img src="./assets/blocks.webp" width="100%" alt="Thousands of small metal blocks rise out of a dark wall to form my face, the name THIRTH PATEL and my last year of GitHub contributions, then sink back."></picture></a>
 
 I'm a third-year engineering student (AI and Robotics) at Presidency University, Bengaluru. I build AI systems and web apps, then try to break them before anyone else does.
 
-**[Portfolio](https://thirthpatel2-web.github.io)** · **[Résumé](https://thirthpatel2-web.github.io/Thirth_Patel_Resume.pdf)** · **[LinkedIn](https://www.linkedin.com/in/thirth-patel-a23aa0339)** · **[thirthpatel2@gmail.com](mailto:thirthpatel2@gmail.com)**
+**[Portfolio](https://thirthpatel2-web.github.io)** · **[Fly through my name](https://thirthpatel2-web.github.io/title/)** · **[Watch the series](https://thirthpatel2-web.github.io/series/)** · **[Take a drive](https://thirthpatel2-web.github.io/drive/)** · **[Résumé](https://thirthpatel2-web.github.io/Thirth_Patel_Resume.pdf)** · **[LinkedIn](https://www.linkedin.com/in/thirth-patel-a23aa0339)** · **[thirthpatel2@gmail.com](mailto:thirthpatel2@gmail.com)**
+
+<img src="https://raw.githubusercontent.com/thirthpatel2-web/thirthpatel2-web/output/stats.svg" width="100%" alt="My last 12 months on GitHub as a skyline, one tower for each day, with contribution counts and languages. Redrawn every day."/>
 
 ## Start here
 
@@ -43,5 +41,3 @@ I'm open to software, AI and backend internships. Each line links to code you ca
 | **Live user interfaces** | [IRIS](https://github.com/thirthpatel2-web/disaster-intel), a disaster map with live updates, and [DisasterShield AI](https://thirthpatel2-web.github.io/disastershield-ai/), which you can open now |
 
 **Mostly used:** Python, FastAPI, Flask, JavaScript, Node.js, React, PostgreSQL, Redis, Docker, GitHub Actions, OpenCV, scikit-learn, language models and MCP.
-
-<img src="https://raw.githubusercontent.com/thirthpatel2-web/thirthpatel2-web/output/stats.svg" width="100%" alt="Live numbers from my public projects: how many, commits, and languages used"/>
