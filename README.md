@@ -61,6 +61,6 @@ Third-year AI and Robotics student at Presidency University, Bengaluru. Open to 
 
 **I build small websites** for cafes, clinics, homestays and studios. Try the [sample cafe](https://thirthpatel2-web.github.io/samples/cafe/), which is a business I made up.
 
-More of my portfolios: [Race day](https://thirthpatel2-web.github.io/race/) · [The series](https://thirthpatel2-web.github.io/series/) · [Fly through my name](https://thirthpatel2-web.github.io/title/)
+More of my portfolios: [The stage](https://thirthpatel2-web.github.io/stage/) · [Race day](https://thirthpatel2-web.github.io/race/) · [The series](https://thirthpatel2-web.github.io/series/) · [Fly through my name](https://thirthpatel2-web.github.io/title/)
 
 <sub>Project pictures made with Gemini.</sub>
