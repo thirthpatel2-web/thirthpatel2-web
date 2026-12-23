@@ -1,9 +1,10 @@
-"""Builds assets/stats.svg from live GitHub data (runs daily in Actions; standard library only).
+"""Builds the live cards (year of contributions, latest commits), each in a wide and a phone size, from GitHub data. Runs daily; standard library only.
 
 Counts only public, non-fork repositories owned by the user, excluding this profile repo."""
 import base64
 import json
 import os
+import re
 import urllib.request
 from html import escape
 from pathlib import Path
@@ -41,7 +42,7 @@ def mix(a, b, t):
 
 
 def heat(t):
-    stops = [(0, (58, 20, 12)), (.3, (143, 37, 8)), (.6, (240, 88, 22)), (.85, (255, 176, 72)), (1, (255, 226, 178))]
+    stops = [(0, (38, 66, 90)), (.35, (66, 110, 146)), (.7, (134, 180, 214)), (.86, (214, 222, 220)), (1, (244, 169, 112))]
     for (a, ca), (b, cb) in zip(stops, stops[1:]):
         if t <= b:
             return mix(ca, cb, (t - a) / (b - a))
@@ -58,7 +59,7 @@ def skyline(cal, x0, y0):
         for d in week["contributionDays"]:
             n, j = d["contributionCount"], d["weekday"]
             t = (n / top) ** .5
-            h, base = (6 + 118 * t, heat(.18 + .82 * t)) if n else (3, (30, 30, 34))
+            h, base = (6 + 118 * t, heat(.18 + .82 * t)) if n else (3, (32, 41, 52))
             x, y, g = x0 + i * dx + j * wx, y0 + i * dy + j * wy, .86
             a, b, c, e = (x, y), (x + dx * g, y + dy * g), (x + dx * g + wx * g, y + dy * g + wy * g), (x + wx * g, y + wy * g)
             up = lambda q: f"{q[0]:.1f},{q[1] - h:.1f}"
@@ -92,29 +93,66 @@ def main():
     cal = calendar()
     days = [d for w in cal["weeks"] for d in w["contributionDays"]]
     active, best = sum(d["contributionCount"] > 0 for d in days), max(days, key=lambda d: d["contributionCount"])
-    W, H = 1000, 660
-    tiles = [(f'{cal["totalContributions"]:,}', "contributions in a year"), (str(active), "active days"), (str(best["contributionCount"]), 'on my busiest day'), (str(len(repos)), "public projects")]
-    parts = [skyline(cal, 112, 168)]
-    for i, (big, small) in enumerate(tiles):
-        parts.append(f'<text class="big" x="{44 + i * 236}" y="548">{big}</text><text class="dim" x="{45 + i * 236}" y="576">{escape(small)}</text>')
-    x, bar, shades = 44, 912, [.95, .74, .58, .42, .28, .14]
-    share = sum(n for _, n in top) or 1
-    for i, (lang, n) in enumerate(top):
-        w = bar * n / share
-        parts.append(f'<rect x="{x:.1f}" y="606" width="{max(2, w - 3):.1f}" height="12" fill="rgb{heat(shades[i])}"/>')
-        if w > 92:
-            parts.append(f'<text class="dim" x="{x:.1f}" y="640">{escape(lang)} {100 * n / total:.0f}%</text>')
-        x += w
+    tiles = [(f'{cal["totalContributions"]:,}', "contributions in a year"), (str(active), "active days"), (str(best["contributionCount"]), "on my busiest day"), (str(len(repos)), "public projects")]
     label = (f'My last year on GitHub as a skyline, one tower a day: {cal["totalContributions"]} contributions on {active} days, {best["contributionCount"]} on the busiest. '
              f'{len(repos)} public projects. Most used: {top[0][0] if top else "none"}.')
-    css = (font("Unbounded", "unbounded.woff") + font("Golos", "golos.woff")
-           + "text{font:17px Golos,'Segoe UI',sans-serif}.dim{fill:#b9b2aa}.big{font:44px Unbounded,'Arial Black',sans-serif;letter-spacing:-2.2px;fill:#fff0dc}"
+    css = (font("Num", "archivo-num.woff") + font("Archivo", "archivo-500.woff")
+           + ".dim{font:17px Archivo,'Segoe UI',sans-serif;fill:#9fb0bf}.big{font:44px Num,'Arial Black',sans-serif;letter-spacing:-1px;fill:#efe9dc}"
            + "@media (prefers-reduced-motion:no-preference){.t{animation:up .9s cubic-bezier(.2,1.25,.35,1) backwards}}@keyframes up{from{transform:translateY(46px);opacity:0}}")
-    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H - 100}" viewBox="0 100 {W} {H - 100}" role="img" aria-label="{escape(label)}"><style>{css}</style>'
-           '<defs><radialGradient id="g" cx=".72" cy=".55" r=".75"><stop offset="0" stop-color="#2a0f08"/><stop offset="1" stop-color="#0a0a0c"/></radialGradient></defs>'
-           f'<rect y="100" width="{W}" height="{H - 100}" rx="14" fill="url(#g)"/>{"".join(parts)}</svg>\n')
-    (ROOT / "assets/stats.svg").write_text(svg, "utf-8", newline="\n")
-    print(f"stats.svg: {len(repos)} repos, {commits} commits, {stars} stars, langs={[k for k, _ in top]}")
+    shades, share = [.95, .74, .58, .42, .28, .14], sum(n for _, n in top) or 1
+    for name, W, H, x0, y0, k, cols, step, ty, bar in (("stats", 1000, 560, 112, 68, 1.0, 4, 236, 448, 912), ("stats-m", 520, 520, 112, 60, .54, 2, 236, 274, 448)):
+        parts = [f'<g transform="scale({k})">{skyline(cal, x0 if k == 1 else 136, y0 if k == 1 else 84)}</g>']
+        for i, (big, small) in enumerate(tiles):
+            x, y = 44 + i % cols * step, ty + i // cols * 92
+            x = 36 + i % cols * step if cols == 2 else x
+            parts.append(f'<text class="big" x="{x}" y="{y}">{big}</text><text class="dim" x="{x + 1}" y="{y + 28}">{escape(small)}</text>')
+        x = 36 if cols == 2 else 44
+        for i, (lang, n) in enumerate(top):
+            w = bar * n / share
+            parts.append(f'<rect x="{x:.1f}" y="{H - 54}" width="{max(2, w - 3):.1f}" height="12" fill="rgb{heat(shades[i])}"/>')
+            if w > 92 or (cols == 2 and i == 1 and w > 60):
+                parts.append(f'<text class="dim" x="{x:.1f}" y="{H - 20}">{escape(lang)} {100 * n / total:.0f}%</text>')
+            x += w
+        card(name, W, H, label, css, "".join(parts))
+    log = latest([r["name"] for r in repos])
+    print(f"{len(repos)} repos, {commits} commits, {stars} stars, langs={[k for k, _ in top]}, latest={log}")
+
+
+def card(name, W, H, label, css, body):
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(label, quote=True)}"><style>{css}</style>'
+           f'<rect width="{W}" height="{H}" rx="14" fill="#141c25"/>{body}</svg>\n')
+    (ROOT / f"assets/{name}.svg").write_text(svg, "utf-8", newline="\n")
+
+
+def latest(names, show=7, each=2):
+    """The newest commits on my public projects: at most two per project, so one busy day doesn't fill the card."""
+    found = []
+    for name in names:
+        try:
+            rows = get(f"https://api.github.com/repos/{USER}/{name}/commits?per_page=30")
+        except Exception:  # an empty repository has no commits
+            continue
+        mine = []
+        for c in rows:
+            text = re.sub(r"\s*\(#\d+\)$", "", c["commit"]["message"].split("\n")[0]).strip()
+            if ((c.get("author") or {}).get("login") or "").lower() == USER.lower() and len(c["parents"]) < 2 and len(text) > 8 and "github.io" not in name:
+                mine.append((c["commit"]["author"]["date"], name, c["sha"][:7], text))
+        found += mine[:each]
+    found = sorted(found, reverse=True)[:show]
+    months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+    cut = lambda t, n: t if len(t) <= n else (t[:n - 1].rsplit(" ", 1)[0] if " " in t[:n - 1] else t[:n - 1]) + "…"
+    day = lambda d: f"{int(d[8:10])} {months[int(d[5:7]) - 1]}"
+    css = (font("Archivo", "archivo-500.woff") + font("Bold", "archivo-700.woff") + font("Hex", "mono-hex.woff")
+           + "text{font:17.5px Archivo,'Segoe UI',sans-serif;fill:#c4d0da}.h{font:15.5px Hex,Consolas,monospace;fill:#86b4d6}.b{font:17.5px Bold,'Segoe UI',sans-serif;fill:#efe9dc}.d{fill:#8fa3b5}")
+    label = "My latest commits. " + " ".join(f"{day(d)}, {n}: {t}." for d, n, _, t in found)
+    dot = lambda y, i, h, last: ((f'<path d="M32 {y - h / 2 if i else y}V{y + h / 2 if i < last else y}" stroke="#33475a" stroke-width="2.5"/>') + f'<circle cx="32" cy="{y}" r="6.5" fill="#f4a970"/>')
+    body = "".join(dot(40 + i * 54, i, 54, len(found) - 1) + f'<text class="h" x="58" y="{46 + i * 54}">{s}</text><text class="b" x="146" y="{46 + i * 54}">{escape(cut(n, 21))}</text>'
+                   f'<text x="362" y="{46 + i * 54}">{escape(cut(t, 62))}</text><text class="d" x="972" y="{46 + i * 54}" text-anchor="end">{day(d)}</text>' for i, (d, n, s, t) in enumerate(found))
+    card("commits", 1000, 26 + 54 * len(found), label, css, body)
+    body = "".join(dot(48 + i * 80, i, 80, min(5, len(found)) - 1) + f'<text class="b" x="58" y="{44 + i * 80}" style="font-size:19px">{escape(cut(n, 30))}</text><text class="d" x="492" y="{44 + i * 80}" text-anchor="end">{day(d)}</text>'
+                   f'<text x="58" y="{70 + i * 80}" style="font-size:18px">{escape(cut(t, 50))}</text>' for i, (d, n, s, t) in enumerate(found[:5]))
+    card("commits-m", 520, 20 + 80 * min(5, len(found)), label, css, body)
+    return len(found)
 
 
 if __name__ == "__main__":

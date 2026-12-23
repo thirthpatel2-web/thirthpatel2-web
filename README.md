@@ -1,33 +1,46 @@
-<a href="https://thirthpatel2-web.github.io"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/blocks-still.webp"><img src="./assets/blocks.webp" width="100%" alt="Thousands of small metal blocks rise out of a dark wall to form my face, the name THIRTH PATEL and my last year of GitHub contributions, then sink back."></picture></a>
+<a href="https://thirthpatel2-web.github.io"><picture><source media="(max-width: 600px)" srcset="./assets/profile/hero-m.webp"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/profile/hero-still.webp"><img src="./assets/profile/hero.webp" width="100%" alt="Thirth Patel. I build AI systems and web apps, then try to break them before anyone else does. My portrait is made of the source code of niyantra, one of my projects."></picture></a>
 
-I'm a third-year engineering student (AI and Robotics) at Presidency University, Bengaluru. I build AI systems and web apps, then try to break them before anyone else does.
-
-**[Portfolio](https://thirthpatel2-web.github.io)** · **[Fly through my name](https://thirthpatel2-web.github.io/title/)** · **[Watch the series](https://thirthpatel2-web.github.io/series/)** · **[Take a drive](https://thirthpatel2-web.github.io/drive/)** · **[Résumé](https://thirthpatel2-web.github.io/Thirth_Patel_Resume.pdf)** · **[LinkedIn](https://www.linkedin.com/in/thirth-patel-a23aa0339)** · **[thirthpatel2@gmail.com](mailto:thirthpatel2@gmail.com)**
-
-<img src="https://raw.githubusercontent.com/thirthpatel2-web/thirthpatel2-web/output/stats.svg" width="100%" alt="My last 12 months on GitHub as a skyline, one tower for each day, with contribution counts and languages. Redrawn every day."/>
-
-## Start here
-
-<p align="center">
-  <a href="https://github.com/thirthpatel2-web/agent-launch-check"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/cards/agent-launch-check-still.webp"><img src="./assets/cards/agent-launch-check.webp" width="410" alt="agent-launch-check: chats with a bot like a customer, then checks what it really saved"></picture></a>
-  <a href="https://github.com/thirthpatel2-web/Civiclens"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/cards/civiclens-still.webp"><img src="./assets/cards/civiclens.webp" width="410" alt="CivicLens: departments share verified records after the citizen agrees once"></picture></a>
-  <a href="https://github.com/thirthpatel2-web/cascade-failure-env"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/cards/cascade-failure-env-still.webp"><img src="./assets/cards/cascade-failure-env.webp" width="410" alt="Cascade Failure Env: one of 12 services goes down and others follow. Can an AI fix it?"></picture></a>
-  <a href="https://github.com/thirthpatel2-web/niyantra"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/cards/niyantra-still.webp"><img src="./assets/cards/niyantra.webp" width="410" alt="niyantra: limits, approvals and a stop button between an AI agent and its tools"></picture></a>
-  <a href="https://github.com/thirthpatel2-web/booking-demo"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/cards/booking-demo-still.webp"><img src="./assets/cards/booking-demo.webp" width="410" alt="Booking demo: two people want one slot. One gets it, the other gets new times"></picture></a>
-  <a href="https://github.com/thirthpatel2-web/lineage"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/cards/lineage-still.webp"><img src="./assets/cards/lineage.webp" width="410" alt="Lineage: finds who designed a handmade item and pays them a share"></picture></a>
+<p>
+  <a href="https://thirthpatel2-web.github.io"><img src="./assets/profile/portfolio.webp" width="155" alt="Portfolio"></a>
+  <a href="https://thirthpatel2-web.github.io/Thirth_Patel_Resume.pdf"><img src="./assets/profile/resume.webp" width="155" alt="Résumé"></a>
+  <a href="https://www.linkedin.com/in/thirth-patel-a23aa0339"><img src="./assets/profile/linkedin.webp" width="155" alt="LinkedIn"></a>
+  <a href="mailto:thirthpatel2@gmail.com"><img src="./assets/profile/email.webp" width="155" alt="Email me"></a>
 </p>
 
-## If you run a business
+Third-year AI and Robotics student at Presidency University, Bengaluru. Open to software, AI and backend internships.
 
-**I test chatbots and AI agents before launch.** I act like your customers, check what the bot really saved, and send a written report. See a [sample report](https://thirthpatel2-web.github.io/agent-launch-check/) or use the [30-point checklist](https://github.com/thirthpatel2-web/agent-launch-check/blob/main/CHECKLIST.md) yourself.
+## Things I’ve built
 
-**I build small websites** for cafes, clinics, homestays and studios. Try the [sample cafe](https://thirthpatel2-web.github.io/samples/cafe/), which is a business I made up.
+<p align="center">
+  <a href="https://github.com/thirthpatel2-web/Civiclens"><img src="./assets/profile/civiclens.webp" width="395" alt="CivicLens: government offices share your verified records, only after you agree. 187 API operations, 768 tests. Python, FastAPI, PostgreSQL"></a>
+  <a href="https://github.com/thirthpatel2-web/niyantra"><img src="./assets/profile/niyantra.webp" width="395" alt="niyantra: a stop button between an AI agent and its tools. Limits, approvals, tamper-evident log. Python, MCP"></a>
+  <a href="https://github.com/thirthpatel2-web/agent-launch-check"><img src="./assets/profile/launch.webp" width="395" alt="agent-launch-check: the bot says it booked. Did it really? Compares every claim with saved records. Python"></a>
+  <a href="https://github.com/thirthpatel2-web/cascade-failure-env"><img src="./assets/profile/cascade.webp" width="395" alt="Cascade Failure Env: one service falls and others follow. Can an AI fix it? 12 services, all 298 starts tested. Python, FastAPI, Docker"></a>
+  <a href="https://github.com/thirthpatel2-web/booking-demo"><img src="./assets/profile/booking.webp" width="395" alt="Booking demo: twenty people ask for one slot. One gets it. Tested on a real PostgreSQL database. Node.js"></a>
+  <a href="https://github.com/thirthpatel2-web/lineage"><img src="./assets/profile/lineage.webp" width="395" alt="Lineage: finds who designed a handmade item and pays them a share. Sandbox payments through PayPal. TypeScript, CLIP"></a>
+</p>
 
-[Email me](mailto:thirthpatel2@gmail.com) with what you need.
+## Latest commits
 
-## If you're hiring
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/thirthpatel2-web/thirthpatel2-web/output/commits-m.svg"><img src="https://raw.githubusercontent.com/thirthpatel2-web/thirthpatel2-web/output/commits.svg" width="100%" alt="My newest commits on public projects, with dates. Redrawn every day."></picture>
 
-I'm open to software, AI and backend internships. Each line links to code you can read.
+## My year in code
+
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/thirthpatel2-web/thirthpatel2-web/output/stats-m.svg"><img src="https://raw.githubusercontent.com/thirthpatel2-web/thirthpatel2-web/output/stats.svg" width="100%" alt="My last 12 months on GitHub as a skyline, one tower for each day, with contribution counts and languages. Redrawn every day."></picture>
+
+## What I build with
+
+<picture><source media="(max-width: 600px)" srcset="./assets/profile/stack-m.webp"><img src="./assets/profile/stack.webp" width="100%" alt="Python, FastAPI, TypeScript, Node.js, React, PostgreSQL, Redis, Docker, OpenCV, scikit-learn, GitHub Actions and PyTorch"></picture>
+
+## Where I’ve worked
+
+<p align="center">
+  <a href="https://thirthpatel2-web.github.io/#journey"><img src="./assets/profile/sattix.webp" width="395" alt="Technofenatics (Sattix), July to September 2026. Built features on a live PHP and SQLite product and fixed pages that kept showing old content."></a>
+  <a href="https://github.com/thirthpatel2-web/job-listing-portal"><img src="./assets/profile/amdox.webp" width="395" alt="Amdox Technologies, January to February 2026. Built the JobConnect portal, with logins, separate roles and a five-stage hiring process."></a>
+</p>
+
+<details>
+<summary><b>Hiring? See the code behind each skill</b></summary>
 
 | What you need | Where I've done it |
 |---|---|
@@ -40,4 +53,14 @@ I'm open to software, AI and backend internships. Each line links to code you ca
 | **Search and data** | [Searching data you can't merge](https://github.com/thirthpatel2-web/federated-ann-rag), measured on 66,581 passages |
 | **Live user interfaces** | [IRIS](https://github.com/thirthpatel2-web/disaster-intel), a disaster map with live updates, and [DisasterShield AI](https://thirthpatel2-web.github.io/disastershield-ai/), which you can open now |
 
-**Mostly used:** Python, FastAPI, Flask, JavaScript, Node.js, React, PostgreSQL, Redis, Docker, GitHub Actions, OpenCV, scikit-learn, language models and MCP.
+</details>
+
+## Work with me
+
+**I test chatbots and AI agents before launch.** I act like your customers, check what the bot really saved, and send a written report. See a [sample report](https://thirthpatel2-web.github.io/agent-launch-check/) or use the [30-point checklist](https://github.com/thirthpatel2-web/agent-launch-check/blob/main/CHECKLIST.md) yourself.
+
+**I build small websites** for cafes, clinics, homestays and studios. Try the [sample cafe](https://thirthpatel2-web.github.io/samples/cafe/), which is a business I made up.
+
+More of my portfolios: [Race day](https://thirthpatel2-web.github.io/race/) · [The series](https://thirthpatel2-web.github.io/series/) · [Fly through my name](https://thirthpatel2-web.github.io/title/)
+
+<sub>Project pictures made with Gemini.</sub>
